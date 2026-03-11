@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom AI Guide Presentation</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f4f1ea; /* Matching the slide background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            cursor: pointer;
+        }
+
+        .slide-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body onclick="nextSlide()">
+
+    <div class="slide-container">
+        <img id="displaySlide" src="Εικόνα1.png" alt="Presentation Slide">
+    </div>
+
+    <div class="controls">
+        Slide <span id="slideNumber">1</span> / 12
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 12;
+        const slideImg = document.getElementById('displaySlide');
+        const slideNumDisplay = document.getElementById('slideNumber');
+
+        function nextSlide() {
+            currentSlide++;
+            
+            // Loop back to start if finished
+            if (currentSlide > totalSlides) {
+                currentSlide = 1;
+            }
+
+            // Update the image source and counter
+            slideImg.src = `Εικόνα${currentSlide}.png`;
+            slideNumDisplay.innerText = currentSlide;
+        }
+
+        // Allow navigation with Space or Arrow Keys
+        document.addEventListener('keydown', function(event) {
+            if (event.code === "Space" || event.code === "ArrowRight") {
+                nextSlide();
+            } else if (event.code === "ArrowLeft") {
+                currentSlide -= 2; // Move back (logic to handle -1 in next call)
+                if (currentSlide < -1) currentSlide = totalSlides - 1;
+                nextSlide();
+            }
+        });
+    </script>
+</body>
+</html>
